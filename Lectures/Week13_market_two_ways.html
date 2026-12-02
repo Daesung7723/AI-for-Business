@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시장 규모의 계산 구조</title>
+<style>
+html,body{margin:0;height:100%;background:#fff;overflow:hidden;cursor:pointer;
+  font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage svg{width:100vw;height:100vh}
+#wait{position:fixed;right:22px;bottom:22px;padding:6px 14px;border-radius:16px;background:#1F2A44;color:#fff;
+  font-size:15px;font-weight:bold;opacity:0;transition:opacity .2s}
+#wait.on{opacity:.85;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+#hint{position:fixed;left:22px;bottom:22px;font-size:13px;color:#8A94A6;transition:opacity 1s}
+#cover{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:26px;
+  background:#FFFFFF;z-index:5}
+#cover.on{display:flex}
+#cover .t{font-size:34px;font-weight:bold;color:#111111}
+#cover .s{font-size:20px;color:#44506A}
+#cover .b{padding:10px 26px;border-radius:24px;background:#1F2A44;color:#FFFFFF;font-size:24px;font-weight:bold}
+</style></head><body>
+<div id="cover"><div class="t">시장 규모의 계산 구조</div><div class="s">13주 3.1~3.4 — 위에서 좁히기와 아래에서 쌓기, 대조와 시나리오</div><div class="b">▶ 클릭하면 시작</div></div>
+<div id="stage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif">
+<defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2A44"/></marker><marker id="arwT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4A7D7C"/></marker></defs>
+<rect width="1280" height="720" fill="#FFFFFF"/>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.00000;0.00323;0.11505;0.11828;1" dur="93.0s" repeatCount="indefinite"/>
+<defs><marker id="arwM_1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2A44"/></marker><marker id="arwMs_1" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#1F2A44"/></marker></defs>
+<rect x="60" y="30" width="246" height="34" rx="17" fill="#1F2A44"/>
+<text x="183.1" y="53.0" font-size="17" font-weight="bold" text-anchor="middle" fill="#FFFFFF">13주 시장 규모의 계산 구조</text>
+<text x="60.0" y="106.0" font-size="34" font-weight="bold" text-anchor="start" fill="#111111">두 방향 — 서로를 검산하는 관계</text>
+<text x="60.0" y="142.0" font-size="20" font-weight="normal" text-anchor="start" fill="#44506A">위에서 좁히기(하향식)와 아래에서 쌓기(상향식), 둘 중 하나가 정답이 아님</text>
+<text x="1220.0" y="52.0" font-size="15" font-weight="normal" text-anchor="end" fill="#7A8BA6">1 / 8</text>
+<g opacity="0"><text x="80.0" y="212.0" font-size="24" font-weight="bold" text-anchor="start" fill="#111111">위에서 좁히기(하향식)</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.00430;0.00699;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><text x="700.0" y="212.0" font-size="24" font-weight="bold" text-anchor="start" fill="#111111">아래에서 쌓기(상향식)</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.00430;0.00699;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><polygon points="100.0,232 560.0,232 520.0,282 140.0,282" fill="#DCEBFF" stroke="#1F2A44" stroke-width="2"/><text x="330.0" y="264.0" font-size="20" font-weight="bold" text-anchor="middle" fill="#1F2A44">공개된 시장 규모</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.00860;0.01129;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><polygon points="145.0,290 515.0,290 475.0,340 185.0,340" fill="#DCEBFF" stroke="#1F2A44" stroke-width="2"/><text x="330.0" y="322.0" font-size="20" font-weight="bold" text-anchor="middle" fill="#1F2A44">× 비율</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.01398;0.01667;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><polygon points="190.0,348 470.0,348 430.0,398 230.0,398" fill="#DCEBFF" stroke="#1F2A44" stroke-width="2"/><text x="330.0" y="380.0" font-size="20" font-weight="bold" text-anchor="middle" fill="#1F2A44">× 비율</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.01935;0.02204;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><rect x="245.0" y="429.0" width="170.0" height="46.0" rx="23.0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="1.6"/><text x="330.0" y="459.0" font-size="20" font-weight="bold" text-anchor="middle" fill="#1F2A44">좁힌 값</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.02581;0.02849;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><line x1="330.0" y1="400.0" x2="330.0" y2="426.0" stroke="#1F2A44" stroke-width="3" marker-end="url(#arwM_1)"/><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.02581;0.02849;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><text x="80.0" y="512.0" font-size="20" font-weight="normal" text-anchor="start" fill="#44506A">출발 = 공개된 시장 규모</text><text x="80.0" y="542.0" font-size="20" font-weight="normal" text-anchor="start" fill="#44506A">→ 출발 값의 정의와 시점에 좌우</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.02581;0.02849;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><circle cx="790" cy="316" r="54" fill="#DCEBFF" stroke="#1F2A44" stroke-width="2"/><text x="790.0" y="323.0" font-size="20" font-weight="bold" text-anchor="middle" fill="#1F2A44">대상 수</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.03656;0.03925;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><circle cx="950" cy="316" r="54" fill="#DCEBFF" stroke="#1F2A44" stroke-width="2"/><text x="950.0" y="323.0" font-size="20" font-weight="bold" text-anchor="middle" fill="#1F2A44">비율</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.04194;0.04462;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><circle cx="1110" cy="316" r="54" fill="#DCEBFF" stroke="#1F2A44" stroke-width="2"/><text x="1110.0" y="323.0" font-size="20" font-weight="bold" text-anchor="middle" fill="#1F2A44">가격</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.04731;0.05000;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><text x="870.0" y="326.0" font-size="24" font-weight="bold" text-anchor="middle" fill="#1F2A44">×</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.04194;0.04462;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><text x="1030.0" y="326.0" font-size="24" font-weight="bold" text-anchor="middle" fill="#1F2A44">×</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.04194;0.04462;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><rect x="865.0" y="429.0" width="170.0" height="46.0" rx="23.0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="1.6"/><text x="950.0" y="459.0" font-size="20" font-weight="bold" text-anchor="middle" fill="#1F2A44">쌓은 값</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.05376;0.05645;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><line x1="790.0" y1="372.0" x2="910.0" y2="426.0" stroke="#1F2A44" stroke-width="2.5" marker-end="url(#arwM_1)"/><line x1="950.0" y1="372.0" x2="950.0" y2="426.0" stroke="#1F2A44" stroke-width="2.5" marker-end="url(#arwM_1)"/><line x1="1110.0" y1="372.0" x2="990.0" y2="426.0" stroke="#1F2A44" stroke-width="2.5" marker-end="url(#arwM_1)"/><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.05376;0.05645;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><text x="700.0" y="512.0" font-size="20" font-weight="normal" text-anchor="start" fill="#44506A">출발 = 대상 수(통계), 가격</text><text x="700.0" y="542.0" font-size="20" font-weight="normal" text-anchor="start" fill="#44506A">→ 곱하는 요소의 가정에 좌우</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.05376;0.05645;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><line x1="424.0" y1="452.0" x2="856.0" y2="452.0" stroke="#1F2A44" stroke-width="3" marker-end="url(#arwM_1)" marker-start="url(#arwMs_1)"/><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.06452;0.06720;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><text x="640.0" y="440.0" font-size="24" font-weight="bold" text-anchor="middle" fill="#C0392B">차이</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.06452;0.06720;1" dur="93.0s" repeatCount="indefinite"/></g>
+<rect x="590.0" y="410.0" width="100.0" height="40.0" rx="8" fill="none" stroke="#C0392B" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.07527;0.07796;0.11559;0.11828;1" dur="93.0s" repeatCount="indefinite"/></rect>
+<rect x="48" y="608" width="410" height="44" rx="8" fill="#FDECEC" stroke="#C0392B" stroke-width="2.5" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.07849;0.08118;0.10699;0.10968;1" dur="93.0s" repeatCount="indefinite"/></rect>
+<text x="64.0" y="640.0" font-size="28" font-weight="bold" text-anchor="start" fill="#C0392B" opacity="0">목적 = 차이를 만든 가정 찾기<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.07849;0.08118;1" dur="93.0s" repeatCount="indefinite"/></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.11828;0.12151;0.21613;0.21935;1" dur="93.0s" repeatCount="indefinite"/>
+<rect x="60" y="30" width="246" height="34" rx="17" fill="#1F2A44"/>
+<text x="183.1" y="53.0" font-size="17" font-weight="bold" text-anchor="middle" fill="#FFFFFF">13주 시장 규모의 계산 구조</text>
+<text x="60.0" y="106.0" font-size="34" font-weight="bold" text-anchor="start" fill="#111111">아래에서 쌓기 — 요소의 곱</text>
+<text x="60.0" y="142.0" font-size="20" font-weight="normal" text-anchor="start" fill="#44506A">요소마다 린 캔버스의 칸(12주)과 확인 상태(핵심 가정 목록)를 표시</text>
+<text x="1220.0" y="52.0" font-size="15" font-weight="normal" text-anchor="end" fill="#7A8BA6">2 / 8</text>
+<g opacity="0"><text x="60.0" y="422.0" font-size="20" font-weight="bold" text-anchor="start" fill="#44506A">칸</text><text x="60.0" y="468.0" font-size="20" font-weight="bold" text-anchor="start" fill="#44506A">상태</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.12473;0.12742;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><circle cx="200" cy="300" r="80" fill="#DCEBFF" stroke="#1F2A44" stroke-width="2"/><text x="200.0" y="284.0" font-size="20" font-weight="normal" text-anchor="middle" fill="#44506A">대상 수</text><text x="200.0" y="318.0" font-size="24" font-weight="bold" text-anchor="middle" fill="#111111">73,570개</text><rect x="123.0" y="400.0" width="154.0" height="32.0" rx="16.0" fill="#DCEBFF" stroke="#DCEBFF" stroke-width="1.6"/><text x="200.0" y="423.0" font-size="20" font-weight="normal" text-anchor="middle" fill="#1F2A44">고객 세그먼트</text><rect x="143.0" y="446.0" width="114.0" height="32.0" rx="16.0" fill="#FFFFFF" stroke="#7A8BA6" stroke-width="1.6"/><text x="200.0" y="469.0" font-size="20" font-weight="normal" text-anchor="middle" fill="#1F2A44">일부 확인</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.12473;0.12742;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><circle cx="470" cy="300" r="80" fill="#DCEBFF" stroke="#1F2A44" stroke-width="2"/><text x="470.0" y="284.0" font-size="20" font-weight="normal" text-anchor="middle" fill="#44506A">도입 비율</text><text x="470.0" y="318.0" font-size="24" font-weight="bold" text-anchor="middle" fill="#111111">20%</text><rect x="354.2" y="400.0" width="231.6" height="32.0" rx="16.0" fill="#DCEBFF" stroke="#DCEBFF" stroke-width="1.6"/><text x="470.0" y="423.0" font-size="20" font-weight="normal" text-anchor="middle" fill="#1F2A44">고객 세그먼트, 수익원</text><rect x="436.0" y="446.0" width="68.0" height="32.0" rx="16.0" fill="#FFFFFF" stroke="#7A8BA6" stroke-width="1.6"/><text x="470.0" y="469.0" font-size="20" font-weight="normal" text-anchor="middle" fill="#1F2A44">추측</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.13763;0.14032;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><circle cx="740" cy="300" r="80" fill="#DCEBFF" stroke="#1F2A44" stroke-width="2"/><text x="740.0" y="284.0" font-size="20" font-weight="normal" text-anchor="middle" fill="#44506A">연 이용료</text><text x="740.0" y="318.0" font-size="24" font-weight="bold" text-anchor="middle" fill="#111111">1,200만 원</text><rect x="696.0" y="400.0" width="88.0" height="32.0" rx="16.0" fill="#DCEBFF" stroke="#DCEBFF" stroke-width="1.6"/><text x="740.0" y="423.0" font-size="20" font-weight="normal" text-anchor="middle" fill="#1F2A44">수익원</text><rect x="706.0" y="446.0" width="68.0" height="32.0" rx="16.0" fill="#FFFFFF" stroke="#7A8BA6" stroke-width="1.6"/><text x="740.0" y="469.0" font-size="20" font-weight="normal" text-anchor="middle" fill="#1F2A44">추측</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.15054;0.15323;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><text x="335.0" y="310.0" font-size="28" font-weight="bold" text-anchor="middle" fill="#1F2A44">×</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.13763;0.14032;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><text x="605.0" y="310.0" font-size="28" font-weight="bold" text-anchor="middle" fill="#1F2A44">×</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.13763;0.14032;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><text x="865.0" y="310.0" font-size="28" font-weight="bold" text-anchor="middle" fill="#1F2A44">=</text><rect x="900.0" y="250.0" width="300.0" height="100.0" rx="8" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2"/><text x="1050.0" y="284.0" font-size="20" font-weight="normal" text-anchor="middle" fill="#44506A">시장 규모</text><text x="1050.0" y="326.0" font-size="28" font-weight="bold" text-anchor="middle" fill="#111111">약 1,766억 원</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.16344;0.16613;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><text x="60.0" y="540.0" font-size="20" font-weight="normal" text-anchor="start" fill="#44506A">73,570개 × 0.20 × 1,200만 원 = 1,765.68억 원(약 1,766억 원)</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.16344;0.16613;1" dur="93.0s" repeatCount="indefinite"/></g>
+<rect x="430.0" y="440.0" width="80.0" height="44.0" rx="8" fill="none" stroke="#C0392B" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.17634;0.17903;0.21667;0.21935;1" dur="93.0s" repeatCount="indefinite"/></rect>
+<rect x="700.0" y="440.0" width="80.0" height="44.0" rx="8" fill="none" stroke="#C0392B" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.17634;0.17903;0.21667;0.21935;1" dur="93.0s" repeatCount="indefinite"/></rect>
+<rect x="48" y="608" width="318" height="44" rx="8" fill="#FDECEC" stroke="#C0392B" stroke-width="2.5" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.17957;0.18226;0.20806;0.21075;1" dur="93.0s" repeatCount="indefinite"/></rect>
+<text x="64.0" y="640.0" font-size="28" font-weight="bold" text-anchor="start" fill="#C0392B" opacity="0">쌓은 값 = 가정의 결과<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.17957;0.18226;1" dur="93.0s" repeatCount="indefinite"/></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.21935;0.22258;0.32581;0.32903;1" dur="93.0s" repeatCount="indefinite"/>
+<rect x="60" y="30" width="246" height="34" rx="17" fill="#1F2A44"/>
+<text x="183.1" y="53.0" font-size="17" font-weight="bold" text-anchor="middle" fill="#FFFFFF">13주 시장 규모의 계산 구조</text>
+<text x="60.0" y="106.0" font-size="34" font-weight="bold" text-anchor="start" fill="#111111">위에서 좁히기 — 출발 값 × 비율 × 비율</text>
+<text x="60.0" y="142.0" font-size="20" font-weight="normal" text-anchor="start" fill="#44506A">출발 값 = MarketsandMarkets 2019년 전망(한국IR협의회 기술분석보고서 인용)</text>
+<text x="1220.0" y="52.0" font-size="15" font-weight="normal" text-anchor="end" fill="#7A8BA6">3 / 8</text>
+<g opacity="0"><rect x="120.0" y="214.0" width="900.0" height="50.0" rx="4" fill="#DCEBFF" stroke="#1F2A44" stroke-width="2"/><text x="134.0" y="246.0" font-size="20" font-weight="bold" text-anchor="start" fill="#1F2A44">국내 머신비전 시장, 2024년(전망)</text><text x="1006.0" y="246.0" font-size="20" font-weight="bold" text-anchor="end" fill="#111111">9,939억 원</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.22581;0.22849;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><rect x="120" y="318" width="900" height="50" rx="4" fill="#DCEBFF" stroke="#1F2A44" stroke-width="2"><animate attributeName="width" values="900.0;900.0;270.0;270.0" keyTimes="0;0.24086;0.25376;1" dur="93.0s" repeatCount="indefinite"/></rect><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.23871;0.24140;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><text x="404.0" y="350.0" font-size="20" font-weight="bold" text-anchor="start" fill="#111111">2,981.7억 원</text><line x1="1020" y1="264" x2="390.0" y2="318" stroke="#7A8BA6" stroke-width="1.5" stroke-dasharray="5,5"/><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.25376;0.25645;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><text x="120.0" y="300.0" font-size="24" font-weight="normal" text-anchor="start" fill="#1F2A44" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" paint-order="stroke">× 중소 제조 30%(가정)</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.23871;0.24140;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><rect x="120" y="422" width="270.0" height="50" rx="4" fill="#DCEBFF" stroke="#1F2A44" stroke-width="2"><animate attributeName="width" values="270.0;270.0;135.0;135.0" keyTimes="0;0.26452;0.27742;1" dur="93.0s" repeatCount="indefinite"/></rect><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.26237;0.26505;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><text x="269.0" y="454.0" font-size="24" font-weight="bold" text-anchor="start" fill="#111111">약 1,491억 원</text><line x1="390.0" y1="368" x2="255.0" y2="422" stroke="#7A8BA6" stroke-width="1.5" stroke-dasharray="5,5"/><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.27742;0.28011;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><text x="120.0" y="404.0" font-size="24" font-weight="normal" text-anchor="start" fill="#1F2A44" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" paint-order="stroke">× 소프트웨어 50%(가정)</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.26237;0.26505;1" dur="93.0s" repeatCount="indefinite"/></g>
+<rect x="114.0" y="208.0" width="912.0" height="62.0" rx="8" fill="none" stroke="#C0392B" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.28387;0.28656;0.32634;0.32903;1" dur="93.0s" repeatCount="indefinite"/></rect>
+<g opacity="0"><text x="60.0" y="522.0" font-size="20" font-weight="normal" text-anchor="start" fill="#1F2A44">시점 = 2019년에 낸 2024년 전망값, 실적이 아님</text><text x="60.0" y="554.0" font-size="20" font-weight="normal" text-anchor="start" fill="#1F2A44">정의 = 카메라 같은 하드웨어 포함, 예시 솔루션의 계산 항목은 소프트웨어 이용료</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.28602;0.28871;1" dur="93.0s" repeatCount="indefinite"/></g>
+<rect x="48" y="608" width="414" height="44" rx="8" fill="#FDECEC" stroke="#C0392B" stroke-width="2.5" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.28925;0.29194;0.31774;0.32043;1" dur="93.0s" repeatCount="indefinite"/></rect>
+<text x="64.0" y="640.0" font-size="28" font-weight="bold" text-anchor="start" fill="#C0392B" opacity="0">출발 값의 정의와 시점을 확인<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.28925;0.29194;1" dur="93.0s" repeatCount="indefinite"/></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.32903;0.33226;0.44409;0.44731;1" dur="93.0s" repeatCount="indefinite"/>
+<rect x="60" y="30" width="246" height="34" rx="17" fill="#1F2A44"/>
+<text x="183.1" y="53.0" font-size="17" font-weight="bold" text-anchor="middle" fill="#FFFFFF">13주 시장 규모의 계산 구조</text>
+<text x="60.0" y="106.0" font-size="34" font-weight="bold" text-anchor="start" fill="#111111">대조와 검산 — 두 값의 차이</text>
+<text x="60.0" y="142.0" font-size="20" font-weight="normal" text-anchor="start" fill="#44506A">같은 시장을 두 방향으로 계산한 값(13주 시연 2)</text>
+<text x="1220.0" y="52.0" font-size="15" font-weight="normal" text-anchor="end" fill="#7A8BA6">4 / 8</text>
+<text x="284.0" y="250.0" font-size="24" font-weight="bold" text-anchor="end" fill="#1F2A44">위에서 좁힌 값</text>
+<rect x="300" y="222" width="0" height="40" rx="4" fill="#DCEBFF" stroke="#1F2A44" stroke-width="2"><animate attributeName="width" values="0.0;0.0;536.7;536.7" keyTimes="0;0.33548;0.34839;1" dur="93.0s" repeatCount="indefinite"/></rect>
+<g opacity="0"><text x="850.7" y="250.0" font-size="24" font-weight="bold" text-anchor="start" fill="#111111">약 1,491억 원</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.35054;0.35323;1" dur="93.0s" repeatCount="indefinite"/></g>
+<text x="284.0" y="320.0" font-size="24" font-weight="bold" text-anchor="end" fill="#1F2A44">아래에서 쌓은 값</text>
+<rect x="300" y="292" width="0" height="40" rx="4" fill="#DCEBFF" stroke="#1F2A44" stroke-width="2"><animate attributeName="width" values="0.0;0.0;635.6;635.6" keyTimes="0;0.33548;0.34839;1" dur="93.0s" repeatCount="indefinite"/></rect>
+<g opacity="0"><text x="949.6" y="320.0" font-size="24" font-weight="bold" text-anchor="start" fill="#111111">약 1,766억 원</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.35054;0.35323;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><rect x="836.7" y="292.0" width="98.9" height="40.0" rx="2" fill="#FDECEC" stroke="#C0392B" stroke-width="2.5"/><line x1="836.7" y1="216" x2="836.7" y2="340" stroke="#7A8BA6" stroke-width="1.5" stroke-dasharray="5,5"/><text x="886.2" y="370.0" font-size="20" font-weight="bold" text-anchor="middle" fill="#C0392B">차이 약 275억 원(약 1.18배)</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.35914;0.36183;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><text x="60.0" y="424.0" font-size="20" font-weight="normal" text-anchor="start" fill="#1F2A44">차이를 만든 가정 = 좁히기의 30%, 50%와 쌓기의 20%, 1,200만 원</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.37204;0.37473;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><text x="60.0" y="486.0" font-size="20" font-weight="normal" text-anchor="start" fill="#1F2A44">검산 ① 쌓은 값 1,766억 원 &lt; 출발 값 9,939억 원 → 통과</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.38495;0.38763;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><text x="60.0" y="518.0" font-size="20" font-weight="normal" text-anchor="start" fill="#1F2A44">검산 ② 두 값이 같은 범위를 계산했는가 → 출발 값의 정의를 확인</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.39140;0.39409;1" dur="93.0s" repeatCount="indefinite"/></g>
+<rect x="830.7" y="286.0" width="110.9" height="52.0" rx="8" fill="none" stroke="#C0392B" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.40430;0.40699;0.44462;0.44731;1" dur="93.0s" repeatCount="indefinite"/></rect>
+<rect x="48" y="608" width="643" height="44" rx="8" fill="#FDECEC" stroke="#C0392B" stroke-width="2.5" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.40753;0.41022;0.43602;0.43871;1" dur="93.0s" repeatCount="indefinite"/></rect>
+<text x="64.0" y="640.0" font-size="28" font-weight="bold" text-anchor="start" fill="#C0392B" opacity="0">차이를 만든 가정 → 핵심 가정 목록에 다시 표시<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.40753;0.41022;1" dur="93.0s" repeatCount="indefinite"/></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.44731;0.45054;0.64624;0.64946;1" dur="93.0s" repeatCount="indefinite"/>
+<defs><marker id="arwM_5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2A44"/></marker><marker id="arwMs_5" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#1F2A44"/></marker></defs>
+<rect x="60" y="30" width="246" height="34" rx="17" fill="#1F2A44"/>
+<text x="183.1" y="53.0" font-size="17" font-weight="bold" text-anchor="middle" fill="#FFFFFF">13주 시장 규모의 계산 구조</text>
+<text x="60.0" y="106.0" font-size="34" font-weight="bold" text-anchor="start" fill="#111111">트랙 A — 이마트의 공시 부문 매출</text>
+<text x="60.0" y="142.0" font-size="20" font-weight="normal" text-anchor="start" fill="#44506A">사업보고서 제15기(2025년 연결) 「사업부문별 재무현황」 — 5주 시연기록에서 원문과 대조</text>
+<text x="1220.0" y="52.0" font-size="15" font-weight="normal" text-anchor="end" fill="#7A8BA6">5 / 8</text>
+<g opacity="0"><circle cx="280" cy="380" r="120" fill="none" stroke="#DCEBFF" stroke-width="44"/><text x="280.0" y="368.0" font-size="20" font-weight="normal" text-anchor="middle" fill="#44506A">연결 매출</text><text x="280.0" y="402.0" font-size="24" font-weight="bold" text-anchor="middle" fill="#111111">28조 9,704억 원</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.45376;0.45645;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><circle cx="280" cy="380" r="120" fill="none" stroke="#1F2A44" stroke-width="44" stroke-dasharray="754.0" stroke-dashoffset="754.0" transform="rotate(-90 280 380)"><animate attributeName="stroke-dashoffset" values="754.0;754.0;203.3;203.3" keyTimes="0;0.45806;0.47097;1" dur="93.0s" repeatCount="indefinite"/></circle><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.45806;0.45860;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><text x="680.0" y="222.0" font-size="24" font-weight="bold" text-anchor="start" fill="#111111">유통업 부문 = 21조 1,589억 원</text><text x="680.0" y="252.0" font-size="20" font-weight="normal" text-anchor="start" fill="#1F2A44">연결 매출의 약 73.0%(21,158,909백만 원)</text><line x1="388.8" y1="288.7" x2="668" y2="236" stroke="#7A8BA6" stroke-width="1.5" stroke-dasharray="5,5"/><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.47312;0.47581;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><rect x="680.0" y="286.0" width="470.0" height="46.0" rx="23" fill="#F4F7FB" stroke="#1F2A44" stroke-width="1.6"/><text x="702.0" y="316.0" font-size="20" font-weight="normal" text-anchor="start" fill="#1F2A44">대형마트(이마트, 트레이더스)</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.47957;0.48226;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><rect x="680.0" y="344.0" width="470.0" height="46.0" rx="23" fill="#F4F7FB" stroke="#1F2A44" stroke-width="1.6"/><text x="702.0" y="374.0" font-size="20" font-weight="normal" text-anchor="start" fill="#1F2A44">편의점(이마트24)</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.48172;0.48441;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><rect x="680.0" y="402.0" width="470.0" height="46.0" rx="23" fill="#F4F7FB" stroke="#1F2A44" stroke-width="1.6"/><text x="702.0" y="432.0" font-size="20" font-weight="normal" text-anchor="start" fill="#1F2A44">온라인(SSG닷컴)</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.48387;0.48656;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><rect x="680.0" y="460.0" width="470.0" height="46.0" rx="23" fill="#F4F7FB" stroke="#1F2A44" stroke-width="1.6"/><text x="702.0" y="490.0" font-size="20" font-weight="normal" text-anchor="start" fill="#1F2A44">복합쇼핑몰 개발과 임대(신세계프라퍼티)</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.48602;0.48871;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><text x="660.0" y="300.0" font-size="20" font-weight="normal" text-anchor="end" fill="#44506A">부문에</text><text x="660.0" y="326.0" font-size="20" font-weight="normal" text-anchor="end" fill="#44506A">든 사업</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.47957;0.48226;1" dur="93.0s" repeatCount="indefinite"/></g>
+<rect x="130.0" y="230.0" width="300.0" height="300.0" rx="8" fill="none" stroke="#C0392B" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.49247;0.49516;0.52419;0.52688;1" dur="93.0s" repeatCount="indefinite"/></rect>
+<g opacity="0"><text x="60.0" y="590.0" font-size="24" font-weight="normal" text-anchor="start" fill="#1F2A44">연결 매출 합계 = 28조 9,704억 원(사업보고서 제15기, 2025년)</text><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.49247;0.49516;0.52419;0.52688;1" dur="93.0s" repeatCount="indefinite"/></g>
+<rect x="670.0" y="194.0" width="540.0" height="70.0" rx="8" fill="none" stroke="#C0392B" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.53118;0.53387;0.56290;0.56559;1" dur="93.0s" repeatCount="indefinite"/></rect>
+<g opacity="0"><text x="60.0" y="590.0" font-size="24" font-weight="normal" text-anchor="start" fill="#1F2A44">유통업 부문 = 21조 1,589억 원, 연결 매출의 약 73.0%</text><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.53118;0.53387;0.56290;0.56559;1" dur="93.0s" repeatCount="indefinite"/></g>
+<rect x="672.0" y="278.0" width="486.0" height="230.0" rx="8" fill="none" stroke="#C0392B" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.56989;0.57258;0.60161;0.60430;1" dur="93.0s" repeatCount="indefinite"/></rect>
+<g opacity="0"><text x="60.0" y="590.0" font-size="24" font-weight="normal" text-anchor="start" fill="#1F2A44">부문에 든 사업 = 대형마트, 편의점, 온라인, 복합쇼핑몰 개발과 임대</text><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.56989;0.57258;0.60161;0.60430;1" dur="93.0s" repeatCount="indefinite"/></g>
+<rect x="48" y="618" width="382" height="44" rx="8" fill="#FDECEC" stroke="#C0392B" stroke-width="2.5" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.60968;0.61237;0.63817;0.64086;1" dur="93.0s" repeatCount="indefinite"/></rect>
+<text x="64.0" y="650.0" font-size="28" font-weight="bold" text-anchor="start" fill="#C0392B" opacity="0">대조 기준 = 공시 부문 매출<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.60968;0.61237;1" dur="93.0s" repeatCount="indefinite"/></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.64946;0.65269;0.77957;0.78280;1" dur="93.0s" repeatCount="indefinite"/>
+<defs><marker id="arwM_6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2A44"/></marker><marker id="arwMs_6" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#1F2A44"/></marker></defs>
+<rect x="60" y="30" width="246" height="34" rx="17" fill="#1F2A44"/>
+<text x="183.1" y="53.0" font-size="17" font-weight="bold" text-anchor="middle" fill="#FFFFFF">13주 시장 규모의 계산 구조</text>
+<text x="60.0" y="106.0" font-size="34" font-weight="bold" text-anchor="start" fill="#111111">대조의 확인 세 가지 — 범위, 시점, 단위</text>
+<text x="60.0" y="142.0" font-size="20" font-weight="normal" text-anchor="start" fill="#44506A">회사 매출을 아래에서 쌓은 값과 공시 부문 매출을 대조할 때</text>
+<text x="1220.0" y="52.0" font-size="15" font-weight="normal" text-anchor="end" fill="#7A8BA6">6 / 8</text>
+<rect x="60.0" y="196.0" width="360.0" height="300.0" rx="8" fill="#F4F7FB" stroke="#1F2A44" stroke-width="2"/>
+<text x="84.0" y="238.0" font-size="28" font-weight="bold" text-anchor="start" fill="#111111">범위</text>
+<rect x="460.0" y="196.0" width="360.0" height="300.0" rx="8" fill="#F4F7FB" stroke="#1F2A44" stroke-width="2"/>
+<text x="484.0" y="238.0" font-size="28" font-weight="bold" text-anchor="start" fill="#111111">시점</text>
+<rect x="860.0" y="196.0" width="360.0" height="300.0" rx="8" fill="#F4F7FB" stroke="#1F2A44" stroke-width="2"/>
+<text x="884.0" y="238.0" font-size="28" font-weight="bold" text-anchor="start" fill="#111111">단위</text>
+<circle cx="240" cy="372" r="116" fill="#DCEBFF" stroke="#1F2A44" stroke-width="2"/><text x="240.0" y="302.0" font-size="20" font-weight="bold" text-anchor="middle" fill="#1F2A44">유통업 부문 전체</text><text x="240.0" y="328.0" font-size="20" font-weight="normal" text-anchor="middle" fill="#44506A">(편의점, 온라인 포함)</text><circle cx="240" cy="420" r="44" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2"/><text x="240.0" y="427.0" font-size="20" font-weight="bold" text-anchor="middle" fill="#1F2A44">대형마트</text>
+<rect x="496.0" y="290.0" width="140.0" height="110.0" rx="6" fill="#FFFFFF" stroke="#1F2A44" stroke-width="1.6"/><rect x="496" y="290" width="140" height="34" rx="6" fill="#DCEBFF" stroke="#1F2A44" stroke-width="1.6"/><text x="566.0" y="314.0" font-size="20" font-weight="bold" text-anchor="middle" fill="#1F2A44">공시 값</text><text x="566.0" y="370.0" font-size="24" font-weight="bold" text-anchor="middle" fill="#111111">2025년</text>
+<rect x="684.0" y="290.0" width="140.0" height="110.0" rx="6" fill="#FFFFFF" stroke="#1F2A44" stroke-width="1.6"/><rect x="684" y="290" width="140" height="34" rx="6" fill="#DCEBFF" stroke="#1F2A44" stroke-width="1.6"/><text x="754.0" y="314.0" font-size="20" font-weight="bold" text-anchor="middle" fill="#1F2A44">계산 값</text><text x="754.0" y="370.0" font-size="24" font-weight="bold" text-anchor="middle" fill="#111111">2025년</text>
+<text x="660.0" y="362.0" font-size="28" font-weight="bold" text-anchor="middle" fill="#1F2A44">=</text>
+<text x="640.0" y="450.0" font-size="20" font-weight="normal" text-anchor="middle" fill="#44506A">같은 사업연도</text>
+<text x="1040.0" y="300.0" font-size="24" font-weight="bold" text-anchor="middle" fill="#1F2A44">21,158,909백만 원</text><line x1="1040.0" y1="318.0" x2="1040.0" y2="378.0" stroke="#1F2A44" stroke-width="3" marker-end="url(#arwM_6)"/><text x="1040.0" y="410.0" font-size="24" font-weight="bold" text-anchor="middle" fill="#111111">21조 1,589억 원</text><text x="1040.0" y="450.0" font-size="20" font-weight="normal" text-anchor="middle" fill="#44506A">자릿수 확인</text>
+<rect x="54.0" y="190.0" width="372.0" height="312.0" rx="8" fill="none" stroke="#C0392B" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.66022;0.66290;0.69194;0.69462;1" dur="93.0s" repeatCount="indefinite"/></rect>
+<g opacity="0"><text x="60.0" y="548.0" font-size="24" font-weight="normal" text-anchor="start" fill="#1F2A44">대형마트만 계산한 값을 부문 전체(편의점, 온라인 포함)와 비교하면 차이가 생김</text><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.66022;0.66290;0.69194;0.69462;1" dur="93.0s" repeatCount="indefinite"/></g>
+<rect x="454.0" y="190.0" width="372.0" height="312.0" rx="8" fill="none" stroke="#C0392B" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.69892;0.70161;0.73065;0.73333;1" dur="93.0s" repeatCount="indefinite"/></rect>
+<g opacity="0"><text x="60.0" y="548.0" font-size="24" font-weight="normal" text-anchor="start" fill="#1F2A44">같은 사업연도의 값끼리 대조</text><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.69892;0.70161;0.73065;0.73333;1" dur="93.0s" repeatCount="indefinite"/></g>
+<rect x="854.0" y="190.0" width="372.0" height="312.0" rx="8" fill="none" stroke="#C0392B" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.73763;0.74032;0.76935;0.77204;1" dur="93.0s" repeatCount="indefinite"/></rect>
+<g opacity="0"><text x="60.0" y="548.0" font-size="24" font-weight="normal" text-anchor="start" fill="#1F2A44">백만 원 단위의 공시 값을 억 원, 조 원으로 바꾸며 자릿수 확인</text><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.73763;0.74032;0.76935;0.77204;1" dur="93.0s" repeatCount="indefinite"/></g>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.78280;0.78602;0.87419;0.87742;1" dur="93.0s" repeatCount="indefinite"/>
+<rect x="60" y="30" width="246" height="34" rx="17" fill="#1F2A44"/>
+<text x="183.1" y="53.0" font-size="17" font-weight="bold" text-anchor="middle" fill="#FFFFFF">13주 시장 규모의 계산 구조</text>
+<text x="60.0" y="106.0" font-size="34" font-weight="bold" text-anchor="start" fill="#111111">점유율의 분모 — 같은 범위의 시장</text>
+<text x="60.0" y="142.0" font-size="20" font-weight="normal" text-anchor="start" fill="#44506A">점유율 = 회사의 부문 매출 ÷ 같은 정의의 시장 규모</text>
+<text x="1220.0" y="52.0" font-size="15" font-weight="normal" text-anchor="end" fill="#7A8BA6">7 / 8</text>
+<line x1="640" y1="196" x2="640" y2="560" stroke="#7A8BA6" stroke-width="1.5" stroke-dasharray="5,5"/>
+<g opacity="0"><text x="340.0" y="214.0" font-size="24" font-weight="bold" text-anchor="middle" fill="#111111">같은 범위로 나눔</text><rect x="200.0" y="244.0" width="280.0" height="56.0" rx="8" fill="#F4F7FB" stroke="#1F2A44" stroke-width="2"/><text x="340.0" y="279.0" font-size="20" font-weight="bold" text-anchor="middle" fill="#1F2A44">유통업 부문 매출</text><line x1="110" y1="322" x2="570" y2="322" stroke="#1F2A44" stroke-width="3"/><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.78925;0.79194;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><rect x="120.0" y="344.0" width="440.0" height="56.0" rx="8" fill="#DCEBFF" stroke="#1F2A44" stroke-width="2"/><text x="340.0" y="379.0" font-size="20" font-weight="bold" text-anchor="middle" fill="#1F2A44">같은 범위의 시장(국내 소매 전체 등)</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.79570;0.79839;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><text x="340.0" y="452.0" font-size="24" font-weight="bold" text-anchor="middle" fill="#111111">= 점유율</text><text x="340.0" y="492.0" font-size="20" font-weight="normal" text-anchor="middle" fill="#44506A">분자와 분모의 포함 범위가 같음</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.80215;0.80484;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><text x="940.0" y="214.0" font-size="24" font-weight="bold" text-anchor="middle" fill="#111111">좁은 범위로 나눔</text><rect x="800.0" y="244.0" width="280.0" height="56.0" rx="8" fill="#F4F7FB" stroke="#1F2A44" stroke-width="2"/><text x="940.0" y="279.0" font-size="20" font-weight="bold" text-anchor="middle" fill="#1F2A44">유통업 부문 매출</text><line x1="710" y1="322" x2="1170" y2="322" stroke="#1F2A44" stroke-width="3"/><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.81075;0.81344;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><rect x="840.0" y="344.0" width="200.0" height="56.0" rx="8" fill="#DCEBFF" stroke="#1F2A44" stroke-width="2"/><text x="940.0" y="379.0" font-size="20" font-weight="bold" text-anchor="middle" fill="#1F2A44">대형마트 시장</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.81720;0.81989;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><text x="940.0" y="452.0" font-size="24" font-weight="bold" text-anchor="middle" fill="#C0392B">= 점유율이 실제보다 크게 계산됨</text><text x="940.0" y="492.0" font-size="20" font-weight="normal" text-anchor="middle" fill="#44506A">분모에 편의점, 온라인이 빠짐</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.82366;0.82634;1" dur="93.0s" repeatCount="indefinite"/></g>
+<rect x="114.0" y="338.0" width="452.0" height="68.0" rx="8" fill="none" stroke="#C0392B" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.83441;0.83710;0.87473;0.87742;1" dur="93.0s" repeatCount="indefinite"/></rect>
+<rect x="48" y="608" width="346" height="44" rx="8" fill="#FDECEC" stroke="#C0392B" stroke-width="2.5" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.83763;0.84032;0.86613;0.86882;1" dur="93.0s" repeatCount="indefinite"/></rect>
+<text x="64.0" y="640.0" font-size="28" font-weight="bold" text-anchor="start" fill="#C0392B" opacity="0">분모 = 같은 범위의 시장<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.83763;0.84032;1" dur="93.0s" repeatCount="indefinite"/></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.87742;0.88065;0.99677;1.00000;1" dur="93.0s" repeatCount="indefinite"/>
+<defs><marker id="arwM_8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2A44"/></marker><marker id="arwMs_8" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#1F2A44"/></marker></defs>
+<rect x="60" y="30" width="246" height="34" rx="17" fill="#1F2A44"/>
+<text x="183.1" y="53.0" font-size="17" font-weight="bold" text-anchor="middle" fill="#FFFFFF">13주 시장 규모의 계산 구조</text>
+<text x="60.0" y="106.0" font-size="34" font-weight="bold" text-anchor="start" fill="#111111">시나리오 — 가정의 범위와 결과의 범위</text>
+<text x="60.0" y="142.0" font-size="20" font-weight="normal" text-anchor="start" fill="#44506A">도입 비율을 낮음, 기준, 높음으로 바꾸어 계산(대상 수 73,570개, 연 이용료 1,200만 원)</text>
+<text x="1220.0" y="52.0" font-size="15" font-weight="normal" text-anchor="end" fill="#7A8BA6">8 / 8</text>
+<rect x="155" y="520" width="90" height="0" fill="#DCEBFF" stroke="#1F2A44" stroke-width="2"><animate attributeName="y" values="520.0;520.0;422.9;422.9" keyTimes="0;0.88387;0.89677;1" dur="93.0s" repeatCount="indefinite"/><animate attributeName="height" values="0.0;0.0;97.1;97.1" keyTimes="0;0.88387;0.89677;1" dur="93.0s" repeatCount="indefinite"/></rect>
+<g opacity="0"><text x="200.0" y="410.9" font-size="20" font-weight="bold" text-anchor="middle" fill="#111111">약 883억 원</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.89677;0.89946;1" dur="93.0s" repeatCount="indefinite"/></g>
+<text x="200.0" y="550.0" font-size="20" font-weight="bold" text-anchor="middle" fill="#1F2A44">낮음 10%</text>
+<rect x="315" y="520" width="90" height="0" fill="#DCEBFF" stroke="#1F2A44" stroke-width="2"><animate attributeName="y" values="520.0;520.0;325.8;325.8" keyTimes="0;0.88817;0.90108;1" dur="93.0s" repeatCount="indefinite"/><animate attributeName="height" values="0.0;0.0;194.2;194.2" keyTimes="0;0.88817;0.90108;1" dur="93.0s" repeatCount="indefinite"/></rect>
+<g opacity="0"><text x="360.0" y="313.8" font-size="20" font-weight="bold" text-anchor="middle" fill="#111111">약 1,766억 원</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.90108;0.90376;1" dur="93.0s" repeatCount="indefinite"/></g>
+<text x="360.0" y="550.0" font-size="20" font-weight="bold" text-anchor="middle" fill="#1F2A44">기준 20%</text>
+<rect x="475" y="520" width="90" height="0" fill="#DCEBFF" stroke="#1F2A44" stroke-width="2"><animate attributeName="y" values="520.0;520.0;228.7;228.7" keyTimes="0;0.89247;0.90538;1" dur="93.0s" repeatCount="indefinite"/><animate attributeName="height" values="0.0;0.0;291.3;291.3" keyTimes="0;0.89247;0.90538;1" dur="93.0s" repeatCount="indefinite"/></rect>
+<g opacity="0"><text x="520.0" y="216.7" font-size="20" font-weight="bold" text-anchor="middle" fill="#111111">약 2,649억 원</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.90538;0.90806;1" dur="93.0s" repeatCount="indefinite"/></g>
+<text x="520.0" y="550.0" font-size="20" font-weight="bold" text-anchor="middle" fill="#1F2A44">높음 30%</text>
+<line x1="120" y1="520" x2="600" y2="520" stroke="#1F2A44" stroke-width="2"/>
+<g opacity="0"><path d="M600,228.7 L616,228.7 L616,422.9 L600,422.9" fill="none" stroke="#C0392B" stroke-width="2.5"/><text x="630.0" y="319.8" font-size="20" font-weight="bold" text-anchor="start" fill="#C0392B">결과의 범위</text><text x="630.0" y="347.8" font-size="20" font-weight="bold" text-anchor="start" fill="#C0392B">약 883억~2,649억 원</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.91613;0.91882;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><text x="850.0" y="224.0" font-size="24" font-weight="bold" text-anchor="start" fill="#111111">곱셈 구조</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.92903;0.93172;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><rect x="850.0" y="258.0" width="200.0" height="44.0" rx="22.0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="1.6"/><text x="950.0" y="287.0" font-size="20" font-weight="normal" text-anchor="middle" fill="#1F2A44">10% × 1,200만 원</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.92903;0.93172;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><rect x="850.0" y="328.0" width="200.0" height="44.0" rx="22.0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="1.6"/><text x="950.0" y="357.0" font-size="20" font-weight="normal" text-anchor="middle" fill="#1F2A44">20% × 600만 원</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.93548;0.93817;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><line x1="1054.0" y1="284.0" x2="1096.0" y2="308.0" stroke="#1F2A44" stroke-width="2.5" marker-end="url(#arwM_8)"/><line x1="1054.0" y1="346.0" x2="1096.0" y2="322.0" stroke="#1F2A44" stroke-width="2.5" marker-end="url(#arwM_8)"/><text x="1106.0" y="322.0" font-size="20" font-weight="bold" text-anchor="start" fill="#111111">약 883억 원</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.94194;0.94462;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><text x="850.0" y="410.0" font-size="20" font-weight="normal" text-anchor="start" fill="#1F2A44">요소 하나가 절반이면</text><text x="850.0" y="438.0" font-size="20" font-weight="normal" text-anchor="start" fill="#1F2A44">결과도 절반</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.94194;0.94462;1" dur="93.0s" repeatCount="indefinite"/></g>
+<g opacity="0"><text x="850.0" y="486.0" font-size="20" font-weight="bold" text-anchor="start" fill="#1F2A44">도입 비율, 연 이용료</text><text x="850.0" y="514.0" font-size="20" font-weight="normal" text-anchor="start" fill="#1F2A44">= 결과를 같은 비율로 바꿈</text><text x="850.0" y="550.0" font-size="20" font-weight="normal" text-anchor="start" fill="#44506A">대상 수 = 원자료가 있어 범위가 좁음</text><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.95269;0.95538;1" dur="93.0s" repeatCount="indefinite"/></g>
+<rect x="594.0" y="218.7" width="242.0" height="214.2" rx="8" fill="none" stroke="#C0392B" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.95699;0.95968;0.99731;1.00000;1" dur="93.0s" repeatCount="indefinite"/></rect>
+<rect x="48" y="608" width="626" height="44" rx="8" fill="#FDECEC" stroke="#C0392B" stroke-width="2.5" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.96022;0.96290;0.98871;0.99140;1" dur="93.0s" repeatCount="indefinite"/></rect>
+<text x="64.0" y="640.0" font-size="28" font-weight="bold" text-anchor="start" fill="#C0392B" opacity="0">결과의 범위와 결과를 크게 바꾸는 가정을 표시<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.96022;0.96290;1" dur="93.0s" repeatCount="indefinite"/></text>
+</g>
+<rect x="0" y="714" width="1280" height="6" fill="#EEF1F5"/>
+<rect x="0" y="714" width="0" height="6" fill="#7A8BA6"><animate attributeName="width" values="0;1280" keyTimes="0;1" dur="93.0s" repeatCount="indefinite"/></rect>
+</svg></div>
+<div id="wait">▶ 클릭</div>
+<div id="hint">클릭 · → · Space = 다음 &nbsp; ← = 이전 &nbsp; F = 전체 화면 &nbsp; R = 처음부터</div>
+<script>
+const STOPS = [[3.0, 3.05, "1: 위에서 좁히기"], [5.6, 5.65, "1: 아래에서 쌓기"], [6.8, 6.85, "1: 두 값의 차이"], [7.65, 9.95, "1: 목적 = 차이를 만든 가정 찾기"], [10.65, 10.7, "1: scene end"], [12.4, 12.45, "2: 대상 수"], [13.6, 13.65, "2: 도입 비율"], [14.8, 14.85, "2: 연 이용료"], [16.0, 16.05, "2: 결과"], [17.05, 19.35, "2: 쌓은 값 = 가정의 결과"], [20.05, 20.1, "2: scene end"], [21.8, 21.85, "3: 출발 값"], [24.0, 24.05, "3: × 30%"], [26.2, 26.25, "3: × 50%"], [27.25, 29.55, "3: 출발 값의 정의와 시점을 확인"], [30.25, 30.3, "3: scene end"], [33.0, 33.05, "4: 두 값"], [34.2, 34.25, "4: 차이"], [35.4, 35.45, "4: 차이를 만든 가정"], [37.2, 37.25, "4: 검산"], [38.25, 40.55, "4: 차이를 만든 가정 → 핵심 가정 목록에 다시 표시"], [41.25, 41.3, "4: scene end"], [46.4, 46.45, "5: 연결 매출"], [50.0, 50.05, "5: 유통업 부문"], [53.6, 53.65, "5: 부문의 범위"], [57.05, 59.35, "5: 대조 기준 = 공시 부문 매출"], [60.05, 60.1, "5: scene end"], [62.0, 62.05, "6: 범위"], [65.6, 65.65, "6: 시점"], [69.2, 69.25, "6: 단위"], [72.45, 72.5, "6: scene end"], [75.0, 75.05, "7: 같은 범위"], [77.2, 77.25, "7: 좁은 범위"], [78.25, 80.55, "7: 분모 = 같은 범위의 시장"], [81.25, 81.3, "7: scene end"], [84.8, 84.85, "8: 세 시나리오"], [86.0, 86.05, "8: 결과의 범위"], [88.2, 88.25, "8: 곱셈 구조"], [89.65, 91.95, "8: 결과의 범위와 결과를 크게 바꾸는 가정을 표시"], [92.65, 0.0, "8: scene end"]];            // [stop, resume, label] in seconds of the SVG timeline
+const AUTOSTART = false;    // false = show the start cover and hold until the first click (motion guide 2026-10-13)
+const svg = document.querySelector('#stage svg');
+const wait = document.getElementById('wait');
+const cover = document.getElementById('cover');
+let i = 0, waiting = false, started = AUTOSTART;
+
+function holdStart() {
+  i = 0; waiting = false; started = false;
+  svg.pauseAnimations(); svg.setCurrentTime(0);
+  wait.classList.remove('on'); cover.classList.add('on');
+}
+function waitAt(k) {
+  i = k; waiting = true;
+  svg.pauseAnimations(); svg.setCurrentTime(STOPS[k][0]);
+  wait.classList.add('on');
+}
+function next() {
+  if (!started) { started = true; cover.classList.remove('on'); svg.unpauseAnimations(); return; }
+  if (!waiting) { waitAt(i); return; }          // playing: jump to the next stop at once
+  const resume = STOPS[i][1];
+  waiting = false; wait.classList.remove('on');
+  i = (i + 1) % STOPS.length;
+  svg.setCurrentTime(resume); svg.unpauseAnimations();
+}
+function prev() { if (started) waitAt(Math.max(0, i - 1)); }
+function restart() {
+  if (!AUTOSTART) { holdStart(); return; }
+  i = 0; waiting = false; wait.classList.remove('on'); svg.setCurrentTime(0); svg.unpauseAnimations();
+}
+function tick() {
+  if (started && !waiting && svg.getCurrentTime() >= STOPS[i][0]) waitAt(i);
+  requestAnimationFrame(tick);
+}
+document.addEventListener('click', next);
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', ' ', 'Enter', 'PageDown'].includes(e.key)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
+  else if (e.key === 'f' || e.key === 'F') {
+    if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
+  }
+  else if (e.key === 'r' || e.key === 'R') restart();
+});
+setTimeout(() => { document.getElementById('hint').style.opacity = 0; }, 6000);
+if (AUTOSTART) { svg.setCurrentTime(0); svg.unpauseAnimations(); } else { holdStart(); }
+requestAnimationFrame(tick);
+</script></body></html>
